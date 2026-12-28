@@ -1,0 +1,29 @@
+name: Відкрити всім або зупинити
+run-name: ${{ inputs.channel }} → ${{ inputs.version }}
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Кому: stable — усім, beta — тим, хто ввімкнув бета-версії"
+        type: choice
+        options: [stable, beta]
+      version:
+        description: "Версія, яку пропонувати, наприклад 0.2.0. Щоб зупинити невдалу, вкажи попередню або «немає»"
+        required: true
+
+permissions:
+  contents: read
+concurrency: release
+
+jobs:
+  channel:
+    name: Змінити канал
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash release/release.sh channel "$CHANNEL" "$VERSION"
+        env:
+          CHANNEL: ${{ inputs.channel }}
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}

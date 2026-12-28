@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Lumenis",
+  "identifier": "app.lumenis.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Lumenis",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 640,
+        "minHeight": 480,
+        "decorations": false,
+        "transparent": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: asset: http://asset.localhost; connect-src 'self' ipc: http://ipc.localhost",
+      "assetProtocol": { "enable": true, "scope": [] }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDM4RUNDQzE0M0I2NDA1MDIKUldRQ0JXUTdGTXpzT0VKZnordmhJS2g0dFN2TGNwMWZENlhBUmcreHBiak5ySUhwRkJ1QmhuYlgK",
+      "requireSignedVersion": true
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["rpm"],
+    "category": "Education",
+    "shortDescription": "Навчальний простір: семестри, предмети й розклад",
+    "longDescription": "Lumenis збирає навчання в одному місці: розклад і календар, теми з конспектами й файлами, завдання з дедлайнами, нотатки, оцінки й таймер фокусу. Працює без інтернету, а дані лежать на твоєму комп'ютері.",
+    "homepage": "https://github.com/romanhrechin-prog/lumenis-releases",
+    "license": "GPL-3.0-only",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.png"],
+    "linux": {
+      "rpm": {
+        "epoch": 1,
+        "recommends": ["libreoffice-writer", "libreoffice-impress", "libreoffice-calc"],
+        "files": {
+          "/usr/share/metainfo/app.lumenis.desktop.metainfo.xml": "linux/app.lumenis.desktop.metainfo.xml",
+          "/usr/share/icons/hicolor/scalable/apps/lumenis.svg": "icons/icon.svg",
+          "/usr/share/licenses/lumenis/LICENSE": "../LICENSE"
+        }
+      }
+    }
+  }
+}

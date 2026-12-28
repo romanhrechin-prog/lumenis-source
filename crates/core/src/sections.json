@@ -1,0 +1,13 @@
+[
+  { "id": "goal", "uk": "Мета теми", "en": "Topic goal", "pl": "Cel tematu", "standard": true },
+  { "id": "notes", "uk": "Конспект", "en": "Notes", "pl": "Notatki z zajęć", "standard": true },
+  { "id": "terms", "uk": "Терміни й означення", "en": "Terms and definitions", "pl": "Pojęcia i definicje", "standard": false },
+  { "id": "formulas", "uk": "Формули", "en": "Formulas", "pl": "Wzory", "standard": false },
+  { "id": "examples", "uk": "Приклади", "en": "Examples", "pl": "Przykłady", "standard": false },
+  { "id": "materials", "uk": "Матеріали", "en": "Materials", "pl": "Materiały", "standard": true, "block": true, "required": true },
+  { "id": "tasks", "uk": "Завдання", "en": "Tasks", "pl": "Zadania", "standard": true, "block": true },
+  { "id": "work", "uk": "Виконане завдання", "en": "Completed work", "pl": "Wykonane zadanie", "standard": true, "block": true, "required": true },
+  { "id": "summary", "uk": "Висновки", "en": "Summary", "pl": "Podsumowanie", "standard": false },
+  { "id": "questions", "uk": "Питання для самоперевірки", "en": "Self-check questions", "pl": "Pytania kontrolne", "standard": true },
+  { "id": "ask", "uk": "Запитати у викладача", "en": "Ask the lecturer", "pl": "Zapytać prowadzącego", "standard": false }
+]

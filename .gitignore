@@ -1,0 +1,9 @@
+node_modules/
+dist/
+target/
+src-tauri/gen/schemas/
+*.db
+.DS_Store
+# особисті файли для ручної перевірки
+/private/
+/packages/

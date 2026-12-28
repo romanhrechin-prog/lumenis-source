@@ -1,0 +1,49 @@
+/* Таймер фокусу, години навчання та перегляд файлів. */
+
+/* ---- Таймер ---- */
+.focus { display: grid; grid-template-columns: minmax(340px, 460px) minmax(0, 1fr); gap: 44px; margin-bottom: var(--space-6); }
+.focus-side { display: grid; align-content: space-between; gap: var(--space-6); padding-top: var(--space-4); }
+.timer { display: grid; justify-items: center; align-content: start; gap: var(--space-5); padding-top: 28px; border-radius: var(--radius-l) var(--radius-l) 0 0; background: linear-gradient(var(--bg-hover), transparent 72px); }
+.timer .segmented button:disabled { opacity: 0.45; }
+.dial { position: relative; display: grid; place-items: center; width: 232px; height: 232px; }
+.dial svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.dial circle { fill: none; stroke: var(--line-strong); stroke-width: 8; }
+.dial .dial-left { stroke: var(--primary); }
+.dial > div { position: relative; display: grid; justify-items: center; gap: 4px; }
+.dial strong { font-size: 52px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.timer-about { display: grid; gap: var(--space-2); width: 342px; max-width: 100%; }
+.timer-buttons { display: flex; gap: var(--space-3); margin-top: var(--space-1); }
+.timer-buttons .button { height: 40px; }
+
+/* ---- Години за тиждень ---- */
+.week-hours { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; min-height: 168px; }
+.week-hours > li { display: grid; justify-items: center; gap: 6px; white-space: nowrap; }
+.week-hours .bar { width: 40px; min-height: 2px; border-radius: 4px 4px 0 0; background: var(--line-strong); }
+.week-hours > li:hover .bar { background: var(--text-muted); }
+.week-hours > .today .bar { background: var(--primary); }
+.week-hours > .today .muted { color: var(--text); }
+.rows > li > .session-row { display: grid; grid-template-columns: 210px minmax(0, 3fr) minmax(0, 4fr) 110px; padding: 16px 12px; }
+.session-row strong { font-weight: 600; }
+.session-time { justify-self: end; padding: 3px 14px; border-radius: var(--radius-s); background: var(--bg-hover); font-size: var(--text-s); font-weight: 600; }
+
+/* ---- Перегляд файлу ---- */
+dialog.viewer { width: min(100vw, max(51vw, 640px)); height: calc(100vh - var(--titlebar)); max-width: none; max-height: none; margin: var(--titlebar) 0 0 auto; border-radius: 0; background: var(--bg-sidebar); }
+[data-floating] dialog.viewer { border-bottom-right-radius: var(--radius-window); }
+.viewer > header, .viewer > footer { display: flex; flex: none; align-items: center; gap: var(--space-3); padding: 18px 24px; border-bottom: 1px solid var(--line); }
+.viewer > footer { padding-block: 14px; border-top: 1px solid var(--line); border-bottom: 0; }
+.viewer-body { position: relative; display: grid; flex: 1; min-height: 0; }
+.zoom { display: flex; align-items: center; border-radius: var(--radius-full); background: var(--bg-element); }
+.zoom button { display: grid; place-items: center; min-width: 34px; height: 32px; border-radius: var(--radius-full); font-size: 13px; font-variant-numeric: tabular-nums; }
+.zoom button:nth-child(2) { min-width: 52px; }
+.zoom button:hover { background: var(--bg-hover); }
+.image-view, .pdf-view, .text-view { position: absolute; inset: 0; overflow: auto; outline: none; }
+/* margin: auto замість вирівнювання сітки: інакше лівий край збільшеного фото не прокрутити. */
+.image-view { display: flex; padding: 24px; }
+.text-view { padding: 20px 24px; }
+.text-view pre { margin: 0; font: 13px / 1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; }
+.image-view img { flex: none; margin: auto; border-radius: var(--radius-s); }
+.image-view img.fit { max-width: 100%; max-height: 100%; }
+.pdf-view .pdfViewer { --page-margin: 12px auto; --page-border: 0; --pdfViewer-padding-bottom: 0; padding-block: 12px; }
+/* .page — це ще й екран Lumenis. */
+.pdf-view .pdfViewer .page { display: block; padding: 0; }
+.pdf-view .textLayer { -webkit-user-select: text; user-select: text; cursor: text; }

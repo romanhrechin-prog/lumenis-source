@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Картка Lumenis у Discover і GNOME Software для встановленої програми. -->
+<component type="desktop-application">
+  <id>app.lumenis.desktop</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+
+  <name>Lumenis</name>
+  <summary>Study space: semesters, subjects and timetable</summary>
+  <summary xml:lang="uk">Навчальний простір: семестри, предмети й розклад</summary>
+  <summary xml:lang="pl">Przestrzeń do nauki: semestry, przedmioty i plan zajęć</summary>
+  <developer id="app.lumenis">
+    <name>Lumenis Project</name>
+  </developer>
+
+  <description>
+    <p>Lumenis keeps your studies in one place. It works offline, and your data stays on your computer.</p>
+    <p xml:lang="uk">Lumenis збирає навчання в одному місці. Програма працює без інтернету, а дані лежать на твоєму комп'ютері.</p>
+    <p xml:lang="pl">Lumenis zbiera naukę w jednym miejscu. Działa bez internetu, a dane pozostają na twoim komputerze.</p>
+    <ul>
+      <li>Timetable from an .xlsx file and a calendar for the month, week and day</li>
+      <li xml:lang="uk">Розклад із файлу .xlsx і календар на місяць, тиждень і день</li>
+      <li xml:lang="pl">Plan zajęć z pliku .xlsx oraz kalendarz na miesiąc, tydzień i dzień</li>
+      <li>Topics with notes and files, and assignments with deadlines and reminders</li>
+      <li xml:lang="uk">Теми з конспектами й файлами, завдання з дедлайнами й нагадуваннями</li>
+      <li xml:lang="pl">Tematy z notatkami i plikami, zadania z terminami i przypomnieniami</li>
+      <li>Grades with averages and a focus timer</li>
+      <li xml:lang="uk">Оцінки із середнім балом і таймер фокусу</li>
+      <li xml:lang="pl">Oceny ze średnią i licznik skupienia</li>
+      <li>Optional sync with Moodle and between computers through your Google Drive</li>
+      <li xml:lang="uk">За бажанням синхронізація з Moodle і між комп'ютерами через твій Google Drive</li>
+      <li xml:lang="pl">Opcjonalna synchronizacja z Moodle i między komputerami przez twój Dysk Google</li>
+    </ul>
+  </description>
+
+  <!-- За назвою пакета Discover пов'язує цю картку зі встановленим rpm. -->
+  <pkgname>lumenis</pkgname>
+  <launchable type="desktop-id">Lumenis.desktop</launchable>
+  <icon type="stock">lumenis</icon>
+  <categories>
+    <category>Education</category>
+  </categories>
+  <url type="homepage">https://github.com/romanhrechin-prog/lumenis-releases</url>
+  <url type="bugtracker">https://github.com/romanhrechin-prog/lumenis-releases/issues</url>
+  <url type="vcs-browser">https://github.com/romanhrechin-prog/lumenis-source</url>
+  <content_rating type="oars-1.1"/>
+</component>

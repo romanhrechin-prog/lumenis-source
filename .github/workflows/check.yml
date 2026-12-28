@@ -1,0 +1,96 @@
+name: Перевірка
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Збирає дві версії з тимчасовим ключем і пробує оновити одну до другої на Fedora.
+  update:
+    name: Тести, збірка й проба оновлення
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/cache/restore@v6
+        id: cache
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: cargo-${{ hashFiles('Cargo.lock') }}
+      - run: bash release/release.sh prepare
+      - run: npm test
+      - name: Тимчасовий ключ
+        run: |
+          npx tauri signer generate --ci -w "$RUNNER_TEMP/test.key" -p test
+          jq --rawfile key "$RUNNER_TEMP/test.key.pub" '.plugins.updater.pubkey = $key' src-tauri/tauri.conf.json > "$RUNNER_TEMP/conf"
+          cp "$RUNNER_TEMP/conf" src-tauri/tauri.conf.json
+      - run: bash release/release.sh build packages/old 0.0.1
+      - run: bash release/release.sh build packages
+      # Одразу після збірки, щоб невдала проба не змушувала збирати все спочатку.
+      - uses: actions/cache/save@v6
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+      - name: Підпис
+        run: TAURI_SIGNING_PRIVATE_KEY="$(cat "$RUNNER_TEMP/test.key")" bash release/release.sh sign packages
+        env:
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: test
+      - run: bash release/release.sh try packages
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: Знімки проби
+          path: packages/screenshots
+          if-no-files-found: ignore
+
+  # Без цих секретів наступний випуск зупиниться, тож краще дізнатися завчасно.
+  secrets:
+    name: Секрети для випуску
+    # У публічній копії коду секретів немає й не буде.
+    if: github.repository == 'romanhrechin-prog/lumenis'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Чи всі додано й чи діє доступ до lumenis-releases
+        env:
+          KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' }}
+          PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD != '' }}
+          TOKEN: ${{ secrets.RELEASES_TOKEN != '' }}
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+          GOOGLE_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+        run: |
+          failed=0
+          report() { if [ "$2" = true ]; then echo "$1: є"; else echo "::error::Секрету $1 немає"; failed=1; fi; }
+          report TAURI_SIGNING_PRIVATE_KEY "$KEY"
+          report TAURI_SIGNING_PRIVATE_KEY_PASSWORD "$PASSWORD"
+          report RELEASES_TOKEN "$TOKEN"
+          if [ "$TOKEN" = true ] && [ "$(gh api repos/romanhrechin-prog/lumenis-releases --jq .permissions.push)" != true ]; then
+            echo "::error::RELEASES_TOKEN не дає запису в lumenis-releases"
+            failed=1
+          fi
+          # Без них збірка проходить, але синхронізації між комп'ютерами в ній не буде.
+          # Вигаданий ключ входу Google відхиляє завжди, але invalid_grant — лише після того, як упізнав Lumenis.
+          answer=$(curl -sS --retry 3 https://oauth2.googleapis.com/token -d grant_type=refresh_token -d refresh_token=none \
+            --data-urlencode "client_id=$GOOGLE_ID" --data-urlencode "client_secret=$GOOGLE_SECRET" | jq -r .error || true)
+          if [ "$answer" = invalid_grant ]; then
+            echo "::notice::Google упізнає GOOGLE_CLIENT_ID і GOOGLE_CLIENT_SECRET"
+          else
+            echo "::warning::Google не приймає GOOGLE_CLIENT_ID і GOOGLE_CLIENT_SECRET: $answer"
+          fi
+          exit $failed

@@ -1,0 +1,68 @@
+/* Анімації. Короткі й спокійні: лише прозорість, зсув і колір, без руху без потреби.
+   Щоб змінити темп усюди одразу, міняй тривалості тут. */
+:root {
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 130ms;
+  --normal: 220ms;
+}
+
+@keyframes appear { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; translate: 0 8px; } }
+@keyframes drop-in { from { opacity: 0; translate: 0 -6px; scale: 0.98; } }
+@keyframes pop { from { opacity: 0; scale: 0.97; translate: 0 8px; } }
+@keyframes slide-in { from { translate: 60px 0; opacity: 0; } }
+@keyframes tick { from { scale: 0.7; } 60% { scale: 1.12; } }
+
+/* ---- Наведення й натискання ---- */
+button, .input, .file-chip, .cards > li, .month-day, .titlebar span {
+  transition: background-color var(--fast), color var(--fast), opacity var(--fast);
+}
+.button, .steps, .attach, .titlebar button { transition: background-color var(--fast), color var(--fast), opacity var(--fast), scale var(--fast) var(--ease); }
+.button:active:enabled, .attach:active, .titlebar button:active { scale: 0.96; }
+.tile, .file-tile { transition: background-color var(--fast), filter var(--normal), translate var(--normal) var(--ease); }
+.tile:hover, .file-tile:hover { translate: 0 -2px; }
+.tile:active, .file-tile:active { translate: 0; }
+/* Плитка, яку перетягують, їде просто за вказівником. */
+.tile.held { z-index: 5; translate: 0; cursor: grabbing; box-shadow: var(--shadow); }
+.task-title { transition: color var(--normal); }
+input[type="checkbox"] { transition: background-color var(--fast); }
+input[type="checkbox"]:checked { animation: tick var(--normal) var(--ease); }
+
+/* ---- Поява екранів і вкладок ---- */
+.page { animation: rise var(--normal) var(--ease) backwards; }
+.subject-header ~ :not(dialog), .note { animation: rise var(--normal) var(--ease) backwards; }
+.settings.page > section { animation: none; }
+
+/* ---- Вікна, меню, повідомлення ---- */
+dialog[open] { animation: pop var(--normal) var(--ease); }
+dialog[open]::backdrop { animation: appear var(--normal) ease-out; }
+dialog.viewer[open] { animation: slide-in 260ms var(--ease); }
+.menu, .mini-calendar, .date-picker, .reminders { animation: drop-in 160ms var(--ease); transform-origin: top; }
+.toast { animation: rise var(--normal) var(--ease); }
+.viewer-body .image-view img { animation: appear var(--normal) ease-out; }
+.leaving-shade { position: fixed; z-index: 29; inset: 0; background: var(--overlay); pointer-events: none; }
+
+/* ---- Те, що змінюється на місці ---- */
+.subtasks { animation: drop-in var(--normal) var(--ease); }
+.panel > *, .timer-buttons { animation: appear var(--normal) ease-out; }
+.progress > span { transition: width 500ms var(--ease); }
+/* Стрілка перемикача переїжджає між варіантами. */
+.segmented.sliding { position: relative; }
+.segmented.sliding::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  width: var(--thumb-width, 0);
+  border-radius: var(--radius-full);
+  background: var(--primary);
+  transform: translateX(var(--thumb-left, 0));
+}
+.segmented.sliding[data-ready]::before { transition: transform var(--normal) var(--ease), width var(--normal) var(--ease); }
+.segmented.sliding button { position: relative; }
+.segmented.sliding button[aria-pressed="true"] { background: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; }
+}

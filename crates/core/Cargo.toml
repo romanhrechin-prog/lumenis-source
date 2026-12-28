@@ -1,0 +1,19 @@
+[package]
+name = "lumenis-core"
+description = "Логіка Lumenis без інтерфейсу: розбір розкладу .xlsx і база даних"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+base64 = "0.23"
+calamine = "0.41"
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
+getrandom = "0.4"
+regex = "1"
+rusqlite = { version = "0.44", features = ["backup", "bundled", "serialize"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+ureq = { version = "3", default-features = false, features = ["rustls", "gzip", "platform-verifier", "json"] }
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }

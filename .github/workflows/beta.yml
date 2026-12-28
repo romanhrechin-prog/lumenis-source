@@ -1,0 +1,48 @@
+name: Випустити бету
+run-name: Бета з ${{ github.ref_name }}
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency: release
+
+jobs:
+  beta:
+    name: Зібрати, перевірити й відкрити бета-каналу
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: bash release/release.sh prepare
+      - run: bash release/release.sh fresh
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+      - run: npm test
+      - run: bash release/release.sh old packages
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+      - name: Стара версія для проби, якщо опублікованих ще немає
+        run: ls packages/old/*.rpm || bash release/release.sh build packages/old 0.0.1
+      - run: bash release/release.sh build packages
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      - run: bash release/release.sh sign packages
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+      - run: bash release/release.sh try packages
+      - run: bash release/release.sh publish packages
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: Знімки проби
+          path: packages/screenshots
+          if-no-files-found: ignore

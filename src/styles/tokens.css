@@ -1,0 +1,131 @@
+/* Усі кольори, відступи й заокруглення застосунку. Щоб змінити вигляд всюди
+   одразу, міняй значення тут, а не в окремих екранах. */
+:root {
+  color-scheme: dark;
+
+  --bg: #09090b;
+  --bg-sidebar: #0f0f11;
+  --bg-raised: #141417;
+  --bg-element: #1b1b20;
+  --bg-hover: #24242a;
+  --bg-check: #5f5f6a;
+  /* Вікна й меню світліші за сторінку, тож вирізняються без рамок. Поля в них теж. */
+  --bg-dialog: #202025;
+  --bg-dialog-element: #2e2e35;
+  --bg-dialog-hover: #3a3a43;
+  --overlay: rgb(0 0 0 / 65%);
+
+  --line: #202025;
+  --line-strong: #2f2f36;
+
+  --text: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #7d7d87;
+
+  --primary: #ffffff;
+  --on-primary: #09090b;
+  --danger: #f27474;
+  --warning: #f0a63c;
+  --info: #7fb4f0;
+  --success: #59cb8c;
+
+  --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13' fill='none' stroke='%2309090b' stroke-width='2'%3E%3Cpath d='m3 6.8 2.5 2.4L10 4.3'/%3E%3C/svg%3E");
+  --shadow: 0 16px 40px rgb(0 0 0 / 50%);
+  /* Рамка навколо кнопки, до якої дійшли клавішею Tab. */
+  --focus: color-mix(in srgb, var(--text) 42%, transparent);
+
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 20px;
+  /* Кути вікна, коли воно не на весь екран. */
+  --radius-window: 12px;
+  --radius-full: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 36px;
+
+  --font: "Inter Variable", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", "Noto Sans Mono", monospace;
+  --text-s: 12px;
+  --text-m: 14px;
+  --text-l: 16px;
+  --text-xl: 23px;
+  --text-xxl: 40px;
+
+  --hour-height: 47px;
+  /* Смужка з кнопками вікна й відступ сторінки під нею. */
+  --titlebar: 42px;
+  --page-top: 2px;
+}
+
+[data-theme="gray"] {
+  --bg: #1c1c20;
+  --bg-sidebar: #232328;
+  --bg-raised: #26262b;
+  --bg-element: #2d2d33;
+  --bg-hover: #383840;
+  --bg-check: #747480;
+  --bg-dialog: #2b2b31;
+  --bg-dialog-element: #393941;
+  --bg-dialog-hover: #464650;
+  --overlay: rgb(0 0 0 / 50%);
+
+  --line: #303037;
+  --line-strong: #42424b;
+
+  --text-secondary: #b4b4bd;
+  --text-muted: #9a9aa5;
+
+  --on-primary: #1c1c20;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --bg-sidebar: #f7f7f8;
+  --bg-raised: #f4f4f5;
+  --bg-element: #ececef;
+  --bg-hover: #e2e2e6;
+  --bg-check: #8c8c97;
+  --bg-dialog: #ffffff;
+  --bg-dialog-element: #ececef;
+  --bg-dialog-hover: #e2e2e6;
+  --overlay: rgb(0 0 0 / 35%);
+
+  --line: #e6e6ea;
+  --line-strong: #cfcfd6;
+
+  --text: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #6b6b75;
+
+  --primary: #09090b;
+  --on-primary: #ffffff;
+  --danger: #c62f2f;
+  --warning: #9a5b00;
+  --info: #1f66b8;
+  --success: #23824f;
+
+  --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13' fill='none' stroke='%23ffffff' stroke-width='2'%3E%3Cpath d='m3 6.8 2.5 2.4L10 4.3'/%3E%3C/svg%3E");
+  --shadow: 0 2px 10px rgb(0 0 0 / 10%), 0 16px 40px rgb(0 0 0 / 18%);
+}
+
+/* Кольори предметів. Номер зберігається в базі, тож відтінок можна міняти. */
+[data-color="1"] { --subject: #957eff; }
+[data-color="2"] { --subject: #50beff; }
+[data-color="3"] { --subject: #f89e3f; }
+[data-color="4"] { --subject: #ee5959; }
+[data-color="5"] { --subject: #59cb8c; }
+[data-color="6"] { --subject: #d7d766; }
+[data-color="7"] { --subject: #be8cd7; }
+[data-color="8"] { --subject: #f172b1; }
+[data-color="9"] { --subject: #6cdad9; }
+[data-color="10"] { --subject: #b0cc6b; }
+[data-color="11"] { --subject: #c98a6b; }
+[data-color="12"] { --subject: #8a9bb8; }
+[data-color="0"] { --subject: #71717a; }
