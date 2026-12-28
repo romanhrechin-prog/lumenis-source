@@ -116,7 +116,7 @@ export function SettingsScreen({ section }: { section?: SettingsTab }) {
         />
       </div>
       {tab === "general" && (
-        <section>
+        <section className="wide">
           <ul className="rows">
             <Row title={tr("Мова")} text={tr("Файли й папки на диску зберігають свої назви")}>
               <Segmented

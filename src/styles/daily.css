@@ -110,6 +110,10 @@ dialog.search { --dialog-width: 640px; margin-top: 12vh; }
 /* ---- Налаштування ---- */
 .settings .rows > li > div { flex-wrap: wrap; justify-content: flex-end; }
 .settings .rows > li .grow { flex-basis: 260px; }
+/* Кнопки й перемикачі мають два розміри: звичайний і широкий у «Загальних», де довші варіанти. */
+:is(.settings, .about-columns) > section > .rows > li > div > :is(.button, .segmented, .input) { flex: none; width: 184px; height: 36px; }
+.settings > section.wide > .rows > li > div > .segmented { width: 280px; }
+:is(.settings, .about-columns) > section > .rows .segmented button { flex: 1 1 0; min-width: max-content; padding: 0 8px; text-align: center; }
 .settings > section { margin-bottom: var(--space-6); }
 .settings > .page-header { margin-bottom: var(--space-4); }
 .settings-tabs { flex: none; margin-bottom: var(--space-5); }
