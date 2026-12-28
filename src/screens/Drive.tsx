@@ -208,7 +208,7 @@ export function DriveSettings() {
   const busy = stage.kind === "syncing" || stage.kind === "moving";
   return (
     <section>
-      <h2>{tr("Синхронізація між комп'ютерами")}</h2>
+      <h2>{tr("Між комп'ютерами")}</h2>
       <ul className="rows">
         <Row
           title={status.email ?? "Google Drive"}

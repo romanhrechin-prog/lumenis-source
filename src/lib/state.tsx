@@ -18,7 +18,7 @@ import {
   type Topic,
   type TopicFile,
 } from "./api";
-import type { Settings } from "./settings";
+import type { Settings, SettingsTab } from "./settings";
 import type { TimerState } from "./timer";
 import type { DriveSync } from "../screens/Drive";
 import type { Updates } from "../screens/Update";
@@ -39,6 +39,8 @@ export interface Route {
   /** День і подія в календарі. */
   date?: string;
   event?: number;
+  /** Вкладка Налаштувань; без неї — відкрита останньою. */
+  section?: SettingsTab;
 }
 
 export interface AppState {

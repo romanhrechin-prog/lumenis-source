@@ -302,7 +302,7 @@ export function App() {
                 <Subjects />
               ))}
             {screen === "calendar" && <CalendarScreen key={step} date={route.date} event={route.event} />}
-            {screen === "settings" && <SettingsScreen />}
+            {screen === "settings" && <SettingsScreen section={route.section} />}
             {screen === "notes" && <NotesScreen note={route.note} />}
             {screen === "focus" && <FocusScreen />}
           </main>

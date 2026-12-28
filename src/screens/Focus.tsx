@@ -149,7 +149,7 @@ function TimerPanel({ sessions }: { sessions: Session[] }) {
           )}
         </div>
         {!timer && (
-          <button className="link small center" onClick={() => go("settings")}>
+          <button className="link small center" onClick={() => go({ screen: "settings", section: "study" })}>
             {tr("Змінити тривалість")}
           </button>
         )}

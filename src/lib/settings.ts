@@ -1,5 +1,6 @@
 export type Theme = "dark" | "gray" | "light";
 export type Language = "uk" | "en" | "pl";
+export type SettingsTab = "general" | "study" | "reminders" | "sync" | "data" | "about";
 
 /** Вигляд застосунку на цьому комп'ютері. Дані навчання сюди не потрапляють. */
 export interface Settings {
@@ -11,6 +12,8 @@ export interface Settings {
   firstDay: 0 | 1;
   /** Отримувати нові версії раніше за інших. */
   beta: boolean;
+  /** Вкладка Налаштувань, відкрита останньою. */
+  tab: SettingsTab;
 }
 
 const KEY = "settings";
@@ -30,6 +33,7 @@ function load(): Settings {
     kinds: oneOf(saved.kinds, ["polish", "interface"]),
     firstDay: saved.firstDay === 0 ? 0 : 1,
     beta: saved.beta === true,
+    tab: oneOf(saved.tab, ["general", "study", "reminders", "sync", "data", "about"]),
   };
 }
 

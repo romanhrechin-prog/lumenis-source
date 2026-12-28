@@ -65,7 +65,7 @@ export function Home() {
           <button className="button primary" onClick={() => go("calendar")}>
             {tr("До календаря")}
           </button>
-          <button className="button" onClick={() => go("settings")}>
+          <button className="button" onClick={() => go({ screen: "settings", section: "sync" })}>
             {tr("Підключити платформу")}
           </button>
         </Empty>

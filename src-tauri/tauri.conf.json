@@ -39,7 +39,7 @@
     "longDescription": "Lumenis збирає навчання в одному місці: розклад і календар, теми з конспектами й файлами, завдання з дедлайнами, нотатки, оцінки й таймер фокусу. Працює без інтернету, а дані лежать на твоєму комп'ютері.",
     "homepage": "https://github.com/romanhrechin-prog/lumenis-releases",
     "license": "GPL-3.0-only",
-    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.png"],
+    "icon": ["icons/32x32.png", "icons/16x16.png", "icons/22x22.png", "icons/24x24.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.png"],
     "linux": {
       "rpm": {
         "epoch": 1,

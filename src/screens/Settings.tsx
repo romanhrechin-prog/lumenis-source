@@ -5,16 +5,16 @@ import { full } from "../lib/dates";
 import { mark, MARKS, REMIND_HOURS, remindLabel } from "../lib/labels";
 import { savePages } from "../lib/page";
 import { changeLanguage } from "../lib/language";
-import { settings } from "../lib/settings";
+import { saveSettings, settings, type SettingsTab } from "../lib/settings";
 import { useAction, useApp } from "../lib/state";
 import { Dialog, PageHeader, Segmented } from "../ui";
+import { About } from "./About";
 import { useExport, useRestore } from "./Backup";
 import { DriveSettings } from "./Drive";
 import { MoodleSettings } from "./Moodle";
 import { ScaleDialog } from "./ScaleDialog";
 import { SemesterDialog } from "./SemesterDialog";
 import { TemplateDialog } from "./TopicDialogs";
-import { UpdateSettings } from "./Update";
 import { LANGUAGES, plural, tr } from "../lib/i18n";
 
 export function Row(props: { title: string; text: ReactNode; children: ReactNode }) {
@@ -76,8 +76,8 @@ function semesterNote(s: Semester): string {
     .join(" · ");
 }
 
-export function SettingsScreen() {
-  const { info, semesters, study, background, refresh, changeSettings, notify } = useApp();
+export function SettingsScreen({ section }: { section?: SettingsTab }) {
+  const { remember, info, semesters, study, background, refresh, changeSettings, notify } = useApp();
   const act = useAction();
   const [editing, setEditing] = useState<Semester | "new" | null>(null);
   const [scaling, setScaling] = useState(false);
@@ -85,6 +85,7 @@ export function SettingsScreen() {
   const [target, setTarget] = useState<string | null>(null);
   const backup = useExport(notify);
   const restore = useRestore(notify);
+  const tab = section ?? settings.tab;
 
   const chooseFolder = async () => {
     try {
@@ -96,180 +97,212 @@ export function SettingsScreen() {
 
   return (
     <div className="page settings">
-      <PageHeader title={tr("Налаштування")} subtitle={tr("Вигляд, семестри та локальне сховище")} />
-      <section>
-        <h2>{tr("Зовнішній вигляд")}</h2>
-        <ul className="rows">
-          <Row title={tr("Мова")} text={tr("Файли й папки на диску зберігають свої назви")}>
-            <Segmented
-              value={settings.language}
-              options={LANGUAGES}
-              onChange={(language) => changeLanguage(language, "settings").catch((e) => notify(String(e)))}
-            />
-          </Row>
-          {settings.language !== "pl" && (
-            <Row title={tr("Назви типів занять")} text={tr("Лекції, лабораторні, вправи та інші")}>
+      <PageHeader title={tr("Налаштування")} />
+      <div className="settings-tabs">
+        <Segmented
+          value={tab}
+          options={[
+            ["general", tr("Загальні")],
+            ["study", tr("Навчання")],
+            ["reminders", tr("Нагадування")],
+            ["sync", tr("Синхронізація")],
+            ["data", tr("Дані")],
+            ["about", tr("Про програму")],
+          ]}
+          onChange={(next) => {
+            saveSettings({ tab: next });
+            remember({ screen: "settings", section: next });
+          }}
+        />
+      </div>
+      {tab === "general" && (
+        <section>
+          <ul className="rows">
+            <Row title={tr("Мова")} text={tr("Файли й папки на диску зберігають свої назви")}>
               <Segmented
-                value={settings.kinds}
-                options={[
-                  ["polish", tr("Польською")],
-                  ["interface", tr("Мовою програми")],
-                ]}
-                onChange={(kinds) => changeSettings({ kinds })}
+                value={settings.language}
+                options={LANGUAGES}
+                onChange={(language) => changeLanguage(language, "settings").catch((e) => notify(String(e)))}
               />
             </Row>
-          )}
-          <Row title={tr("Кольорова тема")} text={tr("Діє одразу на весь застосунок")}>
-            <Segmented
-              value={settings.theme}
-              options={[
-                ["dark", tr("Чорна")],
-                ["gray", tr("Темно-сіра")],
-                ["light", tr("Біла")],
-              ]}
-              onChange={(theme) => changeSettings({ theme })}
-            />
-          </Row>
-          <Row title={tr("Перший день тижня")} text={tr("У календарі та в тижневому огляді")}>
-            <Segmented
-              value={settings.firstDay ? "monday" : "sunday"}
-              options={[
-                ["monday", tr("Понеділок")],
-                ["sunday", tr("Неділя")],
-              ]}
-              onChange={(day) => changeSettings({ firstDay: day === "monday" ? 1 : 0 })}
-            />
-          </Row>
-        </ul>
-      </section>
-      <section>
-        <div className="section-title">
-          <h2>{tr("Семестри")}</h2>
-          <button className="link" onClick={() => setEditing("new")}>
-            {tr("+ Новий семестр")}
-          </button>
-        </div>
-        <ul className="rows">
-          {semesters.map((s) => (
-            <Row key={s.id} title={s.name} text={semesterNote(s)}>
-              <button className="button" onClick={() => setEditing(s)}>
-                {tr("Змінити")}
+            {settings.language !== "pl" && (
+              <Row title={tr("Назви типів занять")} text={tr("Лекції, лабораторні, вправи та інші")}>
+                <Segmented
+                  value={settings.kinds}
+                  options={[
+                    ["polish", tr("Польською")],
+                    ["interface", tr("Мовою програми")],
+                  ]}
+                  onChange={(kinds) => changeSettings({ kinds })}
+                />
+              </Row>
+            )}
+            <Row title={tr("Кольорова тема")} text={tr("Діє одразу на весь застосунок")}>
+              <Segmented
+                value={settings.theme}
+                options={[
+                  ["dark", tr("Чорна")],
+                  ["gray", tr("Темно-сіра")],
+                  ["light", tr("Біла")],
+                ]}
+                onChange={(theme) => changeSettings({ theme })}
+              />
+            </Row>
+            <Row title={tr("Перший день тижня")} text={tr("У календарі та в тижневому огляді")}>
+              <Segmented
+                value={settings.firstDay ? "monday" : "sunday"}
+                options={[
+                  ["monday", tr("Понеділок")],
+                  ["sunday", tr("Неділя")],
+                ]}
+                onChange={(day) => changeSettings({ firstDay: day === "monday" ? 1 : 0 })}
+              />
+            </Row>
+          </ul>
+        </section>
+      )}
+      {tab === "study" && (
+        <>
+          <section>
+            <div className="section-title">
+              <h2>{tr("Семестри")}</h2>
+              <button className="link" onClick={() => setEditing("new")}>
+                {tr("+ Новий семестр")}
+              </button>
+            </div>
+            <ul className="rows">
+              {semesters.map((s) => (
+                <Row key={s.id} title={s.name} text={semesterNote(s)}>
+                  <button className="button" onClick={() => setEditing(s)}>
+                    {tr("Змінити")}
+                  </button>
+                </Row>
+              ))}
+            </ul>
+          </section>
+          <section>
+            <h2>{tr("Теми й оцінки")}</h2>
+            <ul className="rows">
+              <Row title={tr("Шаблон теми")} text={tr("Розділи, з яких починається сторінка кожної нової теми")}>
+                <button className="button" onClick={() => setTemplating(true)}>
+                  {tr("Змінити")}
+                </button>
+              </Row>
+              <Row
+                title={tr("Оцінки у відсотках")}
+                text={tr("Переведення у шкалу 2–5: {0}", MARKS.map((m, i) => tr("від {0} % — {1}", mark(study.scale[i]), mark(m))).join(" · "))}
+              >
+                <button className="button" onClick={() => setScaling(true)}>
+                  {tr("Змінити")}
+                </button>
+              </Row>
+            </ul>
+          </section>
+          <section>
+            <h2>{tr("Фокус")}</h2>
+            <ul className="rows">
+              <Row title={tr("Таймер фокусу")} text={tr("Скільки триває сесія й перерва після неї та скільки сесій хочеш робити за день")}>
+                <NumberSelect
+                  label={tr("Тривалість фокусу")}
+                  value={study.focus_minutes}
+                  options={FOCUS_MINUTES}
+                  text={(n) => tr("{0} хв", n)}
+                  onChange={(focus_minutes) => act(() => api.saveStudy({ ...study, focus_minutes }))}
+                />
+                <NumberSelect
+                  label={tr("Тривалість перерви")}
+                  value={study.break_minutes}
+                  options={BREAK_MINUTES}
+                  text={(n) => tr("перерва {0} хв", n)}
+                  onChange={(break_minutes) => act(() => api.saveStudy({ ...study, break_minutes }))}
+                />
+                <NumberSelect
+                  label={tr("Сесій на день")}
+                  value={study.focus_goal}
+                  options={GOALS}
+                  text={(n) => plural(n, "сесія", "сесії", "сесій")}
+                  onChange={(focus_goal) => act(() => api.saveStudy({ ...study, focus_goal }))}
+                />
+              </Row>
+            </ul>
+          </section>
+        </>
+      )}
+      {tab === "reminders" && (
+        <section>
+          <ul className="rows">
+            <Row
+              title={tr("Коли нагадувати про дедлайн")}
+              text={tr("Якщо в завданні не вказано інше. Для терміну без часу години відлічуються від 18:00")}
+            >
+              <select
+                className="input short"
+                aria-label={tr("Коли нагадувати про дедлайн")}
+                value={study.remind_hours}
+                onChange={(e) => act(() => api.saveStudy({ ...study, remind_hours: Number(e.target.value) }))}
+              >
+                {[0, ...REMIND_HOURS].map((h) => (
+                  <option key={h} value={h}>
+                    {remindLabel(h)}
+                  </option>
+                ))}
+              </select>
+            </Row>
+            <Row
+              title={tr("Нагадувати, коли Lumenis закрито")}
+              text={tr("Невелика частина Lumenis без вікна запускатиметься разом із комп'ютером і надсилатиме сповіщення")}
+            >
+              <Segmented
+                value={background ? "on" : "off"}
+                options={[
+                  ["on", tr("Так")],
+                  ["off", tr("Ні")],
+                ]}
+                onChange={(value) => act(() => api.setBackground(value === "on"))}
+              />
+            </Row>
+          </ul>
+        </section>
+      )}
+      {tab === "sync" && (
+        <>
+          <MoodleSettings />
+          <DriveSettings />
+        </>
+      )}
+      {tab === "data" && (
+        <section>
+          <ul className="rows">
+            <Row title={tr("Папка даних")} text={info.data_dir}>
+              <button className="button" onClick={() => act(api.openDataFolder)}>
+                {tr("Відкрити")}
+              </button>
+              {!info.data_dir_fixed && (
+                <button className="button" onClick={chooseFolder}>
+                  {tr("Змінити")}
+                </button>
+              )}
+            </Row>
+            <Row
+              title={tr("Резервна копія")}
+              text={backup.saved ? tr("Збережено: {0}", backup.saved) : tr("Усі дані в одному файлі .zip. Тримай його на іншому диску або у хмарі")}
+            >
+              <button className="button" disabled={backup.busy} onClick={backup.start}>
+                {backup.busy ? tr("Зберігаю…") : tr("Зберегти копію")}
               </button>
             </Row>
-          ))}
-        </ul>
-      </section>
-      <DriveSettings />
-      <MoodleSettings />
-      <section>
-        <h2>{tr("Навчання")}</h2>
-        <ul className="rows">
-          <Row title={tr("Шаблон теми")} text={tr("Розділи, з яких починається сторінка кожної нової теми")}>
-            <button className="button" onClick={() => setTemplating(true)}>
-              {tr("Змінити")}
-            </button>
-          </Row>
-          <Row title={tr("Таймер фокусу")} text={tr("Скільки триває сесія й перерва після неї та скільки сесій хочеш робити за день")}>
-            <NumberSelect
-              label={tr("Тривалість фокусу")}
-              value={study.focus_minutes}
-              options={FOCUS_MINUTES}
-              text={(n) => tr("{0} хв", n)}
-              onChange={(focus_minutes) => act(() => api.saveStudy({ ...study, focus_minutes }))}
-            />
-            <NumberSelect
-              label={tr("Тривалість перерви")}
-              value={study.break_minutes}
-              options={BREAK_MINUTES}
-              text={(n) => tr("перерва {0} хв", n)}
-              onChange={(break_minutes) => act(() => api.saveStudy({ ...study, break_minutes }))}
-            />
-            <NumberSelect
-              label={tr("Сесій на день")}
-              value={study.focus_goal}
-              options={GOALS}
-              text={(n) => plural(n, "сесія", "сесії", "сесій")}
-              onChange={(focus_goal) => act(() => api.saveStudy({ ...study, focus_goal }))}
-            />
-          </Row>
-          <Row
-            title={tr("Оцінки у відсотках")}
-            text={tr("Переведення у шкалу 2–5: {0}", MARKS.map((m, i) => tr("від {0} % — {1}", mark(study.scale[i]), mark(m))).join(" · "))}
-          >
-            <button className="button" onClick={() => setScaling(true)}>
-              {tr("Змінити")}
-            </button>
-          </Row>
-        </ul>
-      </section>
-      <section>
-        <h2>{tr("Нагадування")}</h2>
-        <ul className="rows">
-          <Row
-            title={tr("Коли нагадувати про дедлайн")}
-            text={tr("Якщо в завданні не вказано інше. Для терміну без часу години відлічуються від 18:00")}
-          >
-            <select
-              className="input short"
-              aria-label={tr("Коли нагадувати про дедлайн")}
-              value={study.remind_hours}
-              onChange={(e) => act(() => api.saveStudy({ ...study, remind_hours: Number(e.target.value) }))}
-            >
-              {[0, ...REMIND_HOURS].map((h) => (
-                <option key={h} value={h}>
-                  {remindLabel(h)}
-                </option>
-              ))}
-            </select>
-          </Row>
-          <Row
-            title={tr("Нагадувати, коли Lumenis закрито")}
-            text={tr("Невелика частина Lumenis без вікна запускатиметься разом із комп'ютером і надсилатиме сповіщення")}
-          >
-            <Segmented
-              value={background ? "on" : "off"}
-              options={[
-                ["on", tr("Так")],
-                ["off", tr("Ні")],
-              ]}
-              onChange={(value) => act(() => api.setBackground(value === "on"))}
-            />
-          </Row>
-        </ul>
-      </section>
-      <section>
-        <h2>{tr("Дані")}</h2>
-        <ul className="rows">
-          <Row title={tr("Папка даних")} text={info.data_dir}>
-            <button className="button" onClick={() => act(api.openDataFolder)}>
-              {tr("Відкрити")}
-            </button>
-            {!info.data_dir_fixed && (
-              <button className="button" onClick={chooseFolder}>
-                {tr("Змінити")}
+            <Row title={tr("Відновити з копії")} text={tr("Повертає дані з файлу резервної копії, зокрема на новому комп'ютері")}>
+              <button className="button" disabled={backup.busy} onClick={restore.choose}>
+                {tr("Вибрати файл")}
               </button>
-            )}
-          </Row>
-          <Row
-            title={tr("Резервна копія")}
-            text={backup.saved ? tr("Збережено: {0}", backup.saved) : tr("Усі дані в одному файлі .zip. Тримай його на іншому диску або у хмарі")}
-          >
-            <button className="button" disabled={backup.busy} onClick={backup.start}>
-              {backup.busy ? tr("Зберігаю…") : tr("Зберегти копію")}
-            </button>
-          </Row>
-          <Row title={tr("Відновити з копії")} text={tr("Повертає дані з файлу резервної копії, зокрема на новому комп'ютері")}>
-            <button className="button" disabled={backup.busy} onClick={restore.choose}>
-              {tr("Вибрати файл")}
-            </button>
-          </Row>
-        </ul>
-        <p className="muted small">
-          {tr("У папці даних лежать база lumenis.db, теми й нотатки у файлах .md та папка «Видалене», куди потрапляють видалені файли.")}
-        </p>
-      </section>
-      <UpdateSettings />
-      {!info.updates && <p className="muted small version">Lumenis {info.version}</p>}
+            </Row>
+          </ul>
+          <p className="muted small note-below">
+            {tr("У папці даних лежать база lumenis.db, теми й нотатки у файлах .md та папка «Видалене», куди потрапляють видалені файли.")}
+          </p>
+        </section>
+      )}
+      {tab === "about" && <About />}
 
       {editing && (
         <SemesterDialog

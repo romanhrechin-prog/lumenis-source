@@ -111,7 +111,17 @@ dialog.search { --dialog-width: 640px; margin-top: 12vh; }
 .settings .rows > li > div { flex-wrap: wrap; justify-content: flex-end; }
 .settings .rows > li .grow { flex-basis: 260px; }
 .settings > section { margin-bottom: var(--space-6); }
-.settings > .version { margin-top: auto; }
+.settings > .page-header { margin-bottom: var(--space-4); }
+.settings-tabs { flex: none; margin-bottom: var(--space-5); }
+.settings .note-below { margin-top: var(--space-3); }
+.about { position: relative; z-index: 0; display: grid; flex: none; justify-items: center; gap: var(--space-2); padding: 44px 0 40px; text-align: center; }
+/* Сяйво закінчується, не дійшовши до вкладок, навіть коли спалахує. */
+.about::before { content: ""; position: absolute; z-index: -1; top: -8px; left: calc(50% - 136px); width: 272px; height: 272px; transform-origin: calc(50% + 22px) 50%; background: radial-gradient(circle 136px at center, rgb(255 215 102 / 15%) 0%, rgb(255 215 102 / 9%) 50%, rgb(255 215 102 / 3%) 80%, rgb(255 215 102 / 0%) 100%); }
+/* Спалах крапки на логотипі, видний лише під час анімації. */
+.about::after { content: ""; position: absolute; top: 78px; left: calc(50% - 28px); width: 100px; height: 100px; opacity: 0; background: radial-gradient(circle 50px at center, rgb(255 253 246 / 90%) 0%, rgb(255 233 160 / 45%) 35%, rgb(255 215 102 / 0%) 100%); pointer-events: none; }
+.about img { width: 168px; height: 168px; margin-bottom: 32px; }
+.about h2 { font-size: 32px; line-height: 1.2; }
+.about-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: var(--space-5) 48px; }
 .input.short { flex: none; width: 170px; }
 
 /* ---- Дзвіник ---- */

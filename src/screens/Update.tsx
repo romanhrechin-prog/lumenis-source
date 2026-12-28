@@ -142,7 +142,7 @@ function UpdateDialog({ update, onClose }: { update: Update; onClose: () => void
   );
 }
 
-/** Розділ у Налаштуваннях. */
+/** Рядки про оновлення у вкладці «Про програму». */
 export function UpdateSettings() {
   const { info, updates, changeSettings } = useApp();
   const { update, check, open } = updates;
@@ -161,39 +161,35 @@ export function UpdateSettings() {
     }
   };
 
-  if (!info.updates) return null;
   return (
-    <section>
-      <h2>{tr("Оновлення")}</h2>
-      <ul className="rows">
-        <Row
-          title={`Lumenis ${info.version}`}
-          text={update ? tr("Доступна версія {0}", update.version) : result || tr("Нові версії Lumenis шукає сам")}
-        >
-          {update ? (
-            <button className="button primary" onClick={open}>
-              {tr("Що нового")}
-            </button>
-          ) : (
-            <button className="button" disabled={busy} onClick={look}>
-              {busy ? tr("Перевіряю…") : tr("Перевірити")}
-            </button>
-          )}
-        </Row>
-        <Row title={tr("Бета-версії")} text={tr("Приходять раніше, але в них можуть бути помилки")}>
-          <Segmented
-            value={settings.beta ? "on" : "off"}
-            options={[
-              ["on", tr("Так")],
-              ["off", tr("Ні")],
-            ]}
-            onChange={(value) => {
-              changeSettings({ beta: value === "on" });
-              void look();
-            }}
-          />
-        </Row>
-      </ul>
-    </section>
+    <ul className="rows">
+      <Row
+        title={`Lumenis ${info.version}`}
+        text={update ? tr("Доступна версія {0}", update.version) : result || tr("Нові версії Lumenis шукає сам")}
+      >
+        {update ? (
+          <button className="button primary" onClick={open}>
+            {tr("Що нового")}
+          </button>
+        ) : (
+          <button className="button" disabled={busy} onClick={look}>
+            {busy ? tr("Перевіряю…") : tr("Перевірити")}
+          </button>
+        )}
+      </Row>
+      <Row title={tr("Бета-версії")} text={tr("Приходять раніше, але в них можуть бути помилки")}>
+        <Segmented
+          value={settings.beta ? "on" : "off"}
+          options={[
+            ["on", tr("Так")],
+            ["off", tr("Ні")],
+          ]}
+          onChange={(value) => {
+            changeSettings({ beta: value === "on" });
+            void look();
+          }}
+        />
+      </Row>
+    </ul>
   );
 }

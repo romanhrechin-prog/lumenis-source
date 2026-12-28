@@ -61,6 +61,11 @@
   .dialog-footer { padding: 14px 20px; }
 }
 
+/* ---- Найвужче вікно: усі вкладки Налаштувань мають бути видні ---- */
+@media (max-width: 700px) {
+  .settings-tabs .segmented button { padding: 0 6px; }
+}
+
 /* ---- Низьке вікно: календар зберігає висоту, а сторінка гортається ---- */
 @media (min-width: 1181px) and (max-height: 640px) {
   .calendar-page { overflow-y: auto; }
